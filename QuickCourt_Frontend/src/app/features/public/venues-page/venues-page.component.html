@@ -1,0 +1,16 @@
+<div class="page-header">
+  <h1 class="page-title">Find a Venue</h1>
+  <p class="page-subtitle">Explore all available sports facilities</p>
+</div>
+
+<main class="container page-content">
+  <app-loader *ngIf="isLoading"></app-loader>
+
+  <div *ngIf="!isLoading && venues.length > 0" class="venue-grid">
+    <app-venue-card *ngFor="let venue of venues" [venue]="venue"></app-venue-card>
+  </div>
+
+  <div *ngIf="!isLoading && venues.length === 0" class="no-results">
+    <p>No venues found. Please try again later.</p>
+  </div>
+</main>

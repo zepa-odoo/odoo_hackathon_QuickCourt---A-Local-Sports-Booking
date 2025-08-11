@@ -1,0 +1,24 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <h1 class="auth-title">Verify Your Email</h1>
+    <p class="auth-subtitle">We've sent a 6-digit code to your email. Please enter it below to continue.</p>
+
+    <form [formGroup]="verifyForm" (ngSubmit)="onSubmit()" novalidate>
+      <div class="form-group">
+        <label for="otp" class="form-label">Verification Code</label>
+        <input type="text" id="otp" class="form-input otp-input" formControlName="otp" placeholder="123456" maxlength="6">
+      </div>
+
+      <button type="submit" class="auth-button" [disabled]="isLoading">
+        <app-loader *ngIf="isLoading"></app-loader>
+        <span *ngIf="!isLoading">Verify & Continue</span>
+      </button>
+    </form>
+
+    <div class="auth-links">
+      <span>
+        Didn't receive the code? <button (click)="resendOtp()" class="auth-link primary">Resend</button>
+      </span>
+    </div>
+  </div>
+</div>

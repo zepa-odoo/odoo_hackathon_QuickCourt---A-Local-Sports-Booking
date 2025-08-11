@@ -1,0 +1,57 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <h1 class="auth-title">Create Your Account</h1>
+    <p class="auth-subtitle">Join QuickCourt today to start playing.</p>
+
+    <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" novalidate>
+      <div class="form-group">
+        <label for="role" class="form-label">Sign up as</label>
+        <select id="role" class="form-input" formControlName="role">
+          <option *ngFor="let role of roles" [value]="role.value">{{ role.name }}</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstName" class="form-label">First Name</label>
+          <input type="text" id="firstName" class="form-input" formControlName="firstName" placeholder="Jignesh">
+        </div>
+        <div class="form-group">
+          <label for="lastName" class="form-label">Last Name</label>
+          <input type="text" id="lastName" class="form-input" formControlName="lastName" placeholder="Patel">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="phoneNumber" class="form-label">Phone Number</label>
+        <input type="tel" id="phoneNumber" class="form-input" formControlName="phoneNumber" placeholder="+919876543210">
+      </div>
+
+      <div class="form-group">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" id="email" class="form-input" formControlName="email" placeholder="you@example.com">
+      </div>
+
+      <div class="form-group">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" id="password" class="form-input" formControlName="password" placeholder="Minimum 8 characters">
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword" class="form-label">Confirm Password</label>
+        <input type="password" id="confirmPassword" class="form-input" formControlName="confirmPassword" placeholder="Re-enter your password">
+      </div>
+
+      <button type="submit" class="auth-button" [disabled]="isLoading">
+        <app-loader *ngIf="isLoading"></app-loader>
+        <span *ngIf="!isLoading">Create Account</span>
+      </button>
+    </form>
+
+    <div class="auth-links">
+      <span>
+        Already have an account? <a routerLink="/auth/login" class="auth-link primary">Log in</a>
+      </span>
+    </div>
+  </div>
+</div>

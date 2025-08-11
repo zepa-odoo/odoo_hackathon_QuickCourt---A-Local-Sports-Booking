@@ -1,0 +1,32 @@
+<div class="chatbot-container">
+  <div class="chat-window" [class.open]="isChatOpen">
+    <div class="chat-header">
+      <h3>QuickCourt Assistant</h3>
+      <button (click)="toggleChat()" class="close-button">&times;</button>
+    </div>
+    <div class="chat-body">
+      <div *ngFor="let msg of messages" class="message" [ngClass]="msg.sender">
+        <p>{{ msg.text }}</p>
+      </div>
+      <div *ngIf="isLoadingResponse" class="message bot">
+        <div class="typing-indicator">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+    <div class="chat-footer">
+      <input
+        type="text"
+        class="chat-input"
+        placeholder="Ask me something..."
+        [(ngModel)]="userInput"
+        (keyup.enter)="sendMessage()"
+      >
+      <button (click)="sendMessage()" class="send-button">Send</button>
+    </div>
+  </div>
+
+  <button class="chat-fab" (click)="toggleChat()">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M21 6.341a1.001 1.001 0 0 0-1.001-1.001H4.001A1.001 1.001 0 0 0 3 6.341v9.318a1 1 0 0 0 .375.774l3.41 2.842a1 1 0 0 0 .616.225h9.197a1 1 0 0 0 .616-.225l3.41-2.842a1 1 0 0 0 .375-.774V6.341zM5.341 17.159l-1.41-1.176A1 1 0 0 0 3.75 15V7.341l1.41 1.176a1 1 0 0 0 1.25 0l1.41-1.176a1 1 0 0 0-1.25 0zm13.318 0l-1.41 1.176a1 1 0 0 0-1.25 0l-1.41-1.176a1 1 0 0 0 1.25 0l1.41 1.176a1 1 0 0 0 1.25 0z"/></svg>
+  </button>
+</div>

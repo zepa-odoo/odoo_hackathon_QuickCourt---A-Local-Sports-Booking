@@ -1,0 +1,11 @@
+/* Using the same styles as login.component.css */
+@import '../login/login.component.css';
+
+.form-row {
+  display: flex;
+  gap: 1rem;
+}
+
+.form-row .form-group {
+  width: 100%;
+}

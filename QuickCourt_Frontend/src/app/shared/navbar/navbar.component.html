@@ -1,0 +1,37 @@
+<nav class="navbar">
+  <div class="navbar-container container">
+    <a routerLink="/" class="nav-brand">QuickCourt</a>
+
+    <div class="nav-links">
+      <a routerLink="/venues" class="nav-item">Venues</a>
+      <ng-container *ngIf="!(currentUser$ | async); else loggedIn">
+        <a routerLink="/auth/login" class="nav-button primary-button">Login</a>
+      </ng-container>
+      <ng-template #loggedIn>
+        <ng-container *ngIf="(currentUser$ | async) as user">
+          <a routerLink="/user/bookings" class="nav-item">My Bookings</a>
+          <button (click)="logout()" class="nav-button danger-button">Logout</button>
+        </ng-container>
+      </ng-template>
+    </div>
+
+    <div class="mobile-menu-button">
+      <button (click)="toggleMenu()">
+        <svg class="hamburger-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" [class.open]="isMenuOpen">
+    <a routerLink="/venues" (click)="toggleMenu()" class="mobile-nav-item">Venues</a>
+    <ng-container *ngIf="!(currentUser$ | async); else loggedInMobile">
+      <a routerLink="/auth/login" (click)="toggleMenu()" class="mobile-nav-button primary-button">Login</a>
+    </ng-container>
+    <ng-template #loggedInMobile>
+      <ng-container *ngIf="(currentUser$ | async) as user">
+        <a routerLink="/user/bookings" (click)="toggleMenu()" class="mobile-nav-item">My Bookings</a>
+        <button (click)="logout()" class="mobile-nav-button danger-button">Logout</button>
+      </ng-container>
+    </ng-template>
+  </div>
+</nav>

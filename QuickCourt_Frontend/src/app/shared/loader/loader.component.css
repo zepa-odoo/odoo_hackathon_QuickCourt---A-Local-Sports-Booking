@@ -1,0 +1,20 @@
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loader-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.loader {
+  width: 4rem;
+  height: 4rem;
+  border: 4px dashed var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
