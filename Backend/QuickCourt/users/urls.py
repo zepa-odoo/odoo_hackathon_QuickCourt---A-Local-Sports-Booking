@@ -1,6 +1,12 @@
 from django.urls import path
 from .views import RegisterView, VerifyOTPView, CustomTokenObtainPairView, MeView
 from rest_framework_simplejwt.views import TokenRefreshView
+# sports/urls.py
+from rest_framework.routers import DefaultRouter
+from .views import (
+    SportViewSet, VenueViewSet, VenuePhotoViewSet, CourtViewSet,
+    TimeSlotViewSet, BookingViewSet, ReviewViewSet, NotificationViewSet
+)
 
 urlpatterns = [
     path('register/', RegisterView.as_view(), name='register'),
@@ -9,3 +15,16 @@ urlpatterns = [
     path('token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
     path('me/', MeView.as_view(), name='me'),
 ]
+
+
+router = DefaultRouter()
+router.register(r'sports', SportViewSet)
+router.register(r'venues', VenueViewSet)
+router.register(r'venue-photos', VenuePhotoViewSet)
+router.register(r'courts', CourtViewSet)
+router.register(r'timeslots', TimeSlotViewSet)
+router.register(r'bookings', BookingViewSet)
+router.register(r'reviews', ReviewViewSet)
+router.register(r'notifications', NotificationViewSet)
+
+urlpatterns += router.urls
