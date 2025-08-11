@@ -17,7 +17,7 @@ from .models import (
 from .serializers import (
     RegisterSerializer, CustomTokenObtainPairSerializer, UserSerializer,
     SportSerializer, VenueSerializer, VenuePhotoSerializer, CourtSerializer,
-    TimeSlotSerializer, BookingSerializer, ReviewSerializer, NotificationSerializer
+    TimeSlotSerializer, BookingSerializer, ReviewSerializer, NotificationSerializer,OTPVerifySerializer
 )
 
 # ===================================================================
@@ -63,6 +63,8 @@ class VerifyOTPView(generics.GenericAPIView):
     """
     Verifies the OTP sent to the user's email.
     """
+
+    serializer_class = OTPVerifySerializer
     permission_classes = [permissions.AllowAny]
 
     def post(self, request, *args, **kwargs):

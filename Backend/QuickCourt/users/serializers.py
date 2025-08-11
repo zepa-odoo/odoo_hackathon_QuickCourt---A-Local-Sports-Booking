@@ -1,6 +1,7 @@
 from rest_framework import serializers
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 from .models import User
+from .models import Sport, Venue, VenuePhoto, Court, TimeSlot, Booking, Review, Notification
 
 class UserSerializer(serializers.ModelSerializer):
     full_name = serializers.SerializerMethodField()
@@ -50,9 +51,6 @@ class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
         return data
     
 
-# sports/serializers.py
-from rest_framework import serializers
-from .models import Sport, Venue, VenuePhoto, Court, TimeSlot, Booking, Review, Notification
 
 class SportSerializer(serializers.ModelSerializer):
     class Meta:
@@ -119,3 +117,10 @@ class NotificationSerializer(serializers.ModelSerializer):
     class Meta:
         model = Notification
         fields = '__all__'
+
+# ...existing code...
+
+class OTPVerifySerializer(serializers.Serializer):
+    email = serializers.EmailField()
+    otp_code = serializers.CharField(max_length=6)
+# ...existing code...
