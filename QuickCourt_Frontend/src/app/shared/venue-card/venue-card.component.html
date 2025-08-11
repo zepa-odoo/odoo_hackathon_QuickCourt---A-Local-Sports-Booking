@@ -1,6 +1,9 @@
 <div class="venue-card">
   <img [src]="venue.photos[0] || 'https://via.placeholder.com/400x250'" alt="Venue Image" class="card-image">
   <div class="card-body">
+    <div class="card-tags" *ngIf="venue.tags?.length > 0">
+      <span *ngFor="let tag of venue.tags" class="tag">{{ tag }}</span>
+    </div>
     <h3 class="card-title">{{ venue.name }}</h3>
     <p class="card-address">{{ venue.address }}</p>
     <div class="card-footer">

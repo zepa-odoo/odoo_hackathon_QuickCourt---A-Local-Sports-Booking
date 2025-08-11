@@ -96,6 +96,13 @@
   color: var(--white-color);
   font-weight: 500;
 }
+.navbar-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--primary-color);
+}
 
 @media (min-width: 768px) {
   .nav-links {

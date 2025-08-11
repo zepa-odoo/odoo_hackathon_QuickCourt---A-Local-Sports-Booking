@@ -1,0 +1,23 @@
+<div class="dashboard-container container">
+  <h1 class="dashboard-title">My Bookings</h1>
+
+  <app-loader *ngIf="isLoading"></app-loader>
+
+  <div *ngIf="!isLoading && bookings.length > 0" class="bookings-list">
+    <div *ngFor="let booking of bookings" class="booking-card">
+      <div class="booking-details">
+        <h3 class="booking-venue">{{ booking.venue.name }} - {{ booking.venue.court }}</h3>
+        <p class="booking-datetime">Date: {{ booking.date | date: 'longDate' }} at {{ booking.time }}</p>
+      </div>
+      <div class="booking-status" [ngClass]="booking.status.toLowerCase()">
+        {{ booking.status }}
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading && bookings.length === 0" class="no-results">
+    <h3>No Bookings Found</h3>
+    <p>You haven't made any bookings yet. Go find a venue!</p>
+    <a routerLink="/venues" class="primary-button">Browse Venues</a>
+  </div>
+</div>

@@ -1,0 +1,35 @@
+<div class="dashboard-container container">
+  <h1 class="dashboard-title">My Profile</h1>
+
+  <div class="profile-card">
+    <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstName" class="form-label">First Name</label>
+          <input type="text" id="firstName" class="form-input" formControlName="firstName">
+        </div>
+        <div class="form-group">
+          <label for="lastName" class="form-label">Last Name</label>
+          <input type="text" id="lastName" class="form-input" formControlName="lastName">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="phoneNumber" class="form-label">Phone Number</label>
+        <input type="tel" id="phoneNumber" class="form-input" formControlName="phoneNumber">
+      </div>
+
+      <div class="form-group">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" id="email" class="form-input" formControlName="email">
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="primary-button" [disabled]="isLoading">
+          <app-loader *ngIf="isLoading"></app-loader>
+          <span *ngIf="!isLoading">Save Changes</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

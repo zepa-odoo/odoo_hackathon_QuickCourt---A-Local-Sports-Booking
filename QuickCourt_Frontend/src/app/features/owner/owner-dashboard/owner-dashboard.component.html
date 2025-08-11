@@ -1,0 +1,33 @@
+<div class="dashboard-container container">
+  <h1 class="dashboard-title">Owner Dashboard</h1>
+
+  <app-loader *ngIf="isLoading"></app-loader>
+
+  <div *ngIf="!isLoading">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <h4 class="stat-title">Total Bookings</h4>
+        <p class="stat-value">{{ stats.totalBookings }}</p>
+      </div>
+      <div class="stat-card">
+        <h4 class="stat-title">Total Earnings</h4>
+        <p class="stat-value">₹{{ stats.totalEarnings | number }}</p>
+      </div>
+      <div class="stat-card">
+        <h4 class="stat-title">Active Courts</h4>
+        <p class="stat-value">{{ stats.activeCourts }}</p>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <h3 class="chart-title">Booking Trends</h3>
+      <div class="chart-wrapper">
+        <app-chart
+          [data]="lineChartData"
+          [options]="lineChartOptions"
+          [type]="lineChartType">
+        </app-chart>
+      </div>
+    </div>
+  </div>
+</div>

@@ -79,3 +79,19 @@
 .card-button:hover {
   background-color: var(--primary-color);
 }
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.tag {
+  background-color: #e2e8f0;
+  color: var(--gray-color);
+  padding: 0.25rem 0.75rem;
+  border-radius: 15px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
