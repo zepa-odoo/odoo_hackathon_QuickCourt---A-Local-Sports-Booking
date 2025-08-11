@@ -124,3 +124,10 @@ class OTPVerifySerializer(serializers.Serializer):
     email = serializers.EmailField()
     otp_code = serializers.CharField(max_length=6)
 # ...existing code...
+
+
+# ...existing code...
+
+class ResendOTPSerializer(serializers.Serializer):
+    email = serializers.EmailField()
+# ...existing code...

@@ -17,7 +17,7 @@ from .models import (
 from .serializers import (
     RegisterSerializer, CustomTokenObtainPairSerializer, UserSerializer,
     SportSerializer, VenueSerializer, VenuePhotoSerializer, CourtSerializer,
-    TimeSlotSerializer, BookingSerializer, ReviewSerializer, NotificationSerializer,OTPVerifySerializer
+    TimeSlotSerializer, BookingSerializer, ReviewSerializer, NotificationSerializer,OTPVerifySerializer,ResendOTPSerializer
 )
 
 # ===================================================================
@@ -194,7 +194,7 @@ class ResendOTPView(generics.GenericAPIView):
     """
     Resends a new OTP to the user's email.
     """
-    serializer_class = OTPVerifySerializer  # Reuse the serializer for email input
+    serializer_class = ResendOTPSerializer  # Reuse the serializer for email input
     permission_classes = [permissions.AllowAny]
 
     def post(self, request, *args, **kwargs):
