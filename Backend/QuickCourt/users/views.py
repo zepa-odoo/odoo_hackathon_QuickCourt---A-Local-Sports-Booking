@@ -189,3 +189,46 @@ class NotificationViewSet(viewsets.ModelViewSet):
     def get_queryset(self):
         # Users should only see their own notifications
         return Notification.objects.filter(user=self.request.user)
+   
+class ResendOTPView(generics.GenericAPIView):
+    """
+    Resends a new OTP to the user's email.
+    """
+    serializer_class = OTPVerifySerializer  # Reuse the serializer for email input
+    permission_classes = [permissions.AllowAny]
+
+    def post(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        email = serializer.validated_data.get('email')
+
+        try:
+            user = User.objects.get(email=email)
+        except User.DoesNotExist:
+            return Response({"error": "User not found."}, status=status.HTTP_404_NOT_FOUND)
+
+        if user.otp_verified:
+            return Response({"error": "User already verified."}, status=status.HTTP_400_BAD_REQUEST)
+
+        # Generate new OTP and set expiry
+        otp_code = random.randint(100000, 999999)
+        user.set_otp(otp_code)  # You can pass expiry_minutes if needed
+
+        # Send OTP email
+        context = {
+            'full_name': user.full_name,
+            'otp_code': otp_code,
+            'current_year': timezone.now().year
+        }
+        html_content = render_to_string('emails/otp_email.html', context)
+        text_content = f'Your OTP code is {otp_code}. It will expire in 1 minute.'
+
+        subject = 'QuickCourt OTP Verification'
+        from_email = settings.DEFAULT_FROM_EMAIL
+        to_email = [user.email]
+
+        email_obj = EmailMultiAlternatives(subject, text_content, from_email, to_email)
+        email_obj.attach_alternative(html_content, "text/html")
+        email_obj.send(fail_silently=False)
+
+        return Response({"message": "OTP resent successfully."}, status=status.HTTP_200_OK)
