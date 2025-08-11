@@ -17,6 +17,13 @@ export class SignupComponent implements OnInit {
     { name: 'I am a player', value: Role.User },
     { name: 'I am a facility owner', value: Role.FacilityOwner }
   ];
+  avatars = [
+    'https://api.dicebear.com/8.x/avataaars/svg?seed=Pepper',
+    'https://api.dicebear.com/8.x/avataaars/svg?seed=Misty',
+    'https://api.dicebear.com/8.x/avataaars/svg?seed=Coco',
+    'https://api.dicebear.com/8.x/avataaars/svg?seed=Midnight',
+    'https://api.dicebear.com/8.x/avataaars/svg?seed=Leo'
+  ];
 
   constructor(
     private fb: FormBuilder,
@@ -32,12 +39,17 @@ export class SignupComponent implements OnInit {
       phoneNumber: ['', [Validators.required, Validators.pattern(e164Pattern)]],
       email: ['', [Validators.required, Validators.email]],
       role: [Role.User, Validators.required],
+      avatarUrl: [this.avatars[0], Validators.required],
       password: ['', [Validators.required, Validators.minLength(8)]],
       confirmPassword: ['', Validators.required]
     }, { validators: this.passwordMatchValidator });
   }
 
   ngOnInit(): void {}
+
+  selectAvatar(avatarUrl: string): void {
+    this.signupForm.patchValue({ avatarUrl: avatarUrl });
+  }
 
   passwordMatchValidator(control: AbstractControl): ValidationErrors | null {
     const password = control.get('password')?.value;

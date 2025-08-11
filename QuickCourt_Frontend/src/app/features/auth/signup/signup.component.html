@@ -11,6 +11,21 @@
         </select>
       </div>
 
+      <div class="form-group">
+        <label class="form-label">Choose Your Avatar</label>
+        <div class="avatar-grid">
+          <img
+            *ngFor="let avatar of avatars"
+            [src]="avatar"
+            alt="User Avatar"
+            class="avatar-option"
+            [class.selected]="signupForm.get('avatarUrl')?.value === avatar"
+            (click)="selectAvatar(avatar)"
+          >
+        </div>
+        <input type="hidden" formControlName="avatarUrl">
+      </div>
+
       <div class="form-row">
         <div class="form-group">
           <label for="firstName" class="form-label">First Name</label>

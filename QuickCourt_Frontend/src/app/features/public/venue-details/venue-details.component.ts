@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ApiService } from '../../../core/services/api.service';
+import { AuthService } from '../../../core/services/auth.service';
+import { NotificationService } from '../../../core/services/notification.service';
 
 @Component({
   selector: 'app-venue-details',
@@ -13,7 +15,10 @@ export class VenueDetailsComponent implements OnInit {
 
   constructor(
     private route: ActivatedRoute,
-    private apiService: ApiService
+    private apiService: ApiService,
+    private router: Router,
+    private authService: AuthService,
+    private notificationService: NotificationService
   ) { }
 
   ngOnInit(): void {
@@ -27,7 +32,6 @@ export class VenueDetailsComponent implements OnInit {
         error: (err) => {
           console.error(err);
           this.isLoading = false;
-           // In case of error, show mock data
           this.venue = {
             id: venueId,
             name: 'Mock Sports Arena',
@@ -44,6 +48,16 @@ export class VenueDetailsComponent implements OnInit {
           };
         }
       });
+    }
+  }
+
+  handleBooking(courtId: number): void {
+    if (this.authService.isAuthenticated) {
+      this.notificationService.showSuccess(`Proceeding to book court ID: ${courtId}.`);
+
+    } else {
+      this.notificationService.showWarning('You must be logged in to book a venue.');
+      this.router.navigate(['/auth/login'], { queryParams: { returnUrl: this.router.url } });
     }
   }
 }

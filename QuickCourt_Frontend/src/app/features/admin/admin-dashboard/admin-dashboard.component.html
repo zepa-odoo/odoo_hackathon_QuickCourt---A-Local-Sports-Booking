@@ -1,0 +1,24 @@
+<div class="dashboard-container container">
+  <h1 class="dashboard-title">Admin Dashboard</h1>
+
+  <app-loader *ngIf="isLoading"></app-loader>
+
+  <div *ngIf="!isLoading" class="stats-grid">
+    <div class="stat-card">
+      <h4 class="stat-title">Total Users</h4>
+      <p class="stat-value">{{ stats.totalUsers | number }}</p>
+    </div>
+    <div class="stat-card">
+      <h4 class="stat-title">Facility Owners</h4>
+      <p class="stat-value">{{ stats.totalFacilityOwners | number }}</p>
+    </div>
+    <div class="stat-card">
+      <h4 class="stat-title">Total Bookings</h4>
+      <p class="stat-value">{{ stats.totalBookings | number }}</p>
+    </div>
+    <div class="stat-card">
+      <h4 class="stat-title">Active Courts</h4>
+      <p class="stat-value">{{ stats.totalActiveCourts | number }}</p>
+    </div>
+  </div>
+</div>
