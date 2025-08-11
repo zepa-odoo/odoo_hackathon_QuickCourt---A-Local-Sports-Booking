@@ -5,7 +5,7 @@ from django.utils import timezone
 
 
 class CustomUserManager(BaseUserManager):
-    def create_user(self, email, full_name, password=None, role='USER', **extra_fields):
+    def create_user(self, email, first_name,last_name,phone, password=None, role='USER', **extra_fields):
         """
         Create and return a regular user with an email and password.
         """
@@ -15,7 +15,9 @@ class CustomUserManager(BaseUserManager):
         email = self.normalize_email(email)
         user = self.model(
             email=email,
-            full_name=full_name,
+            first_name=first_name,
+            last_name=last_name,
+            phone = phone,
             role=role,
             **extra_fields
         )
@@ -23,14 +25,14 @@ class CustomUserManager(BaseUserManager):
         user.save(using=self._db)
         return user
 
-    def create_owner(self, email, full_name, password=None, **extra_fields):
+    def create_owner(self, email, first_name,last_name,phone, password=None, **extra_fields):
         """
         Create and return a facility owner.
         """
         extra_fields.setdefault('role', 'OWNER')
-        return self.create_user(email, full_name, password, **extra_fields)
+        return self.create_user(email, first_name,last_name,phone, password, **extra_fields)
 
-    def create_superuser(self, email, full_name, password=None, **extra_fields):
+    def create_superuser(self, email, first_name,last_name,phone, password=None, **extra_fields):
         """
         Create and return a superuser.
         """
@@ -43,7 +45,7 @@ class CustomUserManager(BaseUserManager):
         if extra_fields.get('is_superuser') is not True:
             raise ValueError('Superuser must have is_superuser=True.')
 
-        return self.create_user(email, full_name, password, **extra_fields)
+        return self.create_user(email, first_name,last_name,phone, password, **extra_fields)
 
 
 class User(AbstractBaseUser, PermissionsMixin):
@@ -65,10 +67,10 @@ class User(AbstractBaseUser, PermissionsMixin):
     date_joined = models.DateTimeField(default=timezone.now)
     objects = CustomUserManager()
     USERNAME_FIELD = 'email'
-    REQUIRED_FIELDS = ['full_name']
+    REQUIRED_FIELDS = ['first_name','last_name','phone']
 
     def _str_(self):
-        return f"{self.full_name} ({self.email})"
+        return f"{self.first_name} ({self.email})"
 
     class Meta:
         verbose_name = 'User'

@@ -40,7 +40,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'rest_framework_simplejwt',
-    'corsheaders'
+    'corsheaders',
     'users'
 ]
 
@@ -80,8 +80,11 @@ WSGI_APPLICATION = 'QuickCourt.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'quickcourt',
+        'USER' : 'Gaurav',
+        'PASSWORD' : 'gaurav55',
+        'HOST' : 'localhost'
     }
 }
 
